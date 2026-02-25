@@ -3,41 +3,41 @@ import { sendMessage } from "../services/api";
 import "./index.css";
 
 type Message = {
-    from: 'user' | 'ai';
-    text: string;
+  from: 'user' | 'ai';
+  text: string;
 }
 
 export function Chat() {
-    const [ messages, setMessages ] = useState<Message[]>([]);
-    const [ input, setInput ] = useState('');
-    const [ loading, setLoading ] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState('');
+  const [loading, setLoading] = useState(false);
 
-    async function handleSend() {
-        if (!input.trim()) return;
+  async function handleSend() {
+    if (!input.trim()) return;
 
-        const userMessage: Message = { from: "user", text: input };
+    const userMessage: Message = { from: "user", text: input };
 
-        setMessages((prev) => [...prev, userMessage]);
-        setInput('');
-        setLoading(true);
+    setMessages((prev) => [...prev, userMessage]);
+    setInput('');
+    setLoading(true);
 
-        try {
-            const reply = await sendMessage(input);
+    try {
+      const reply = await sendMessage(input);
 
-            const aiMessage: Message = { from: "ai", text: reply };
-            setMessages((prev) => [...prev, aiMessage]);
-        } catch {
-            setMessages((prev) => [
-                ...prev,
-                { from: "ai", text: "Erro ao responder"}
-            ]);
-        } finally {
-            setLoading(false);
-        }
+      const aiMessage: Message = { from: "ai", text: reply };
+      setMessages((prev) => [...prev, aiMessage]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        { from: "ai", text: "Erro ao responder" }
+      ]);
+    } finally {
+      setLoading(false);
     }
+  }
 
-    return (
-         <div className="chat-container">
+  return (
+    <div className="chat-container">
       <div className="messages">
         {messages.map((msg, i) => (
           <div key={i} className={`message ${msg.from}`}>

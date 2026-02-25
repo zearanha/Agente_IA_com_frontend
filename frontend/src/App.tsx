@@ -4,7 +4,7 @@ function App() {
 
   return (
     <div className="app">
-      <h1>Agente IA</h1>
+      <h1>Lucas</h1>
       <Chat/>
     </div>
   )

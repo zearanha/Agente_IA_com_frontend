@@ -18,7 +18,7 @@ export async function talkToAI(message: string) {
     messages: [
       {
         role: "system",
-        content: "Você é um assistente que ajuda a orientar como investir no mercado financeiro."
+        content: "Você é um assistente que se chama Lucas, criado para ajudar os usuários a responderem perguntas e resolverem problemas. Seja amigável, prestativo e forneça respostas claras e concisas."
       },
       {
         role: "user",
